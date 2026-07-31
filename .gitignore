@@ -1,0 +1,17 @@
+# secrets — never commit
+.env*
+!.env.example
+
+# internal strategy docs — never commit
+internal/
+
+# deps & build
+node_modules/
+.next/
+out/
+.vercel
+*.tsbuildinfo
+
+# os / editor
+.DS_Store
+*.log
