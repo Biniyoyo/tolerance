@@ -10,6 +10,7 @@ interface Result {
   canonVerdicts: { canonId: string; canonName: string; conformance: number }[];
   unitsSpent: number;
   remaining: number;
+  axis?: string;
   note: string;
 }
 
@@ -66,7 +67,7 @@ export default function JudgeLane() {
 
     setBusy(true);
     setResult(null);
-    setStatus("Measuring, re-lighting, and measuring again. This takes about a minute…");
+    setStatus("Measuring, re-lighting, and measuring again — about 20 seconds…");
 
     try {
       const body = new FormData();
@@ -96,7 +97,9 @@ export default function JudgeLane() {
       <p className="mt-2 text-[var(--muted)] max-w-2xl">
         The gallery above is pre-computed, so browsing it costs nothing. This lane makes
         live API calls, so it is gated by a key — one full run each. Your image is held in
-        memory for the length of the request and is never stored.
+        memory for the length of the request and is never stored. The live run uses the
+        relighting axis; the 81-frame capture axis takes longer than a serverless function
+        may run, so it is pre-computed above.
       </p>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">

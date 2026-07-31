@@ -15,3 +15,12 @@ out/
 # os / editor
 .DS_Store
 *.log
+
+# Gallery intermediates: the app renders the *.norm.jpg variants that were
+# actually measured. The source clip and full-size original are large build
+# artifacts, reproducible via `npm run gallery`.
+public/gallery/*/captures.mp4
+public/gallery/*/original.jpg
+public/gallery/*/relit.jpg
+public/gallery/*/frame*.jpg
+!public/gallery/*/*.norm.jpg

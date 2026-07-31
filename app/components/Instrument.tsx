@@ -114,6 +114,40 @@ export default function Instrument({ dossier }: { dossier: Dossier }) {
             the capture.
           </p>
 
+          {/* The evidence itself. These are the exact files that were measured. */}
+          <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {dossier.variants.map((v, i) => (
+              <figure key={v.id} className="rise" style={{ animationDelay: `${i * 80}ms` }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`/${v.imagePath}`}
+                  alt={`Variant ${v.id}: ${v.provenance}`}
+                  className="w-full rounded-md border border-[var(--line)]"
+                  loading="lazy"
+                />
+                <figcaption className="mono mt-2 text-[10px] leading-relaxed text-[var(--muted)]">
+                  <span
+                    className="tracking-widest"
+                    style={{ color: v.kind === "frame" ? "var(--border-warn)" : "var(--muted)" }}
+                  >
+                    {v.kind === "original"
+                      ? "AS GENERATED"
+                      : v.kind === "relight"
+                        ? "RELIT · REAL OPERATOR"
+                        : "GENERATED FRAME"}
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-3 text-xs text-[var(--muted)]">
+            These four files are exactly what produced the numbers below — same crop, same
+            scale, same analysis. Two are generated frames, and they are labelled as such.
+            Look closely at the last one: the expression has drifted. That drift is part of
+            what the capture axis is measuring, so it overstates pure capture noise. The
+            relight pair is the cleaner comparison, and it moves too.
+          </p>
+
           <div className="mt-8 grid gap-3">
             {dossier.skinDispersion.map((d: Dispersion, i) => {
               const s = TRUST_STYLE[d.trust];

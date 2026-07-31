@@ -104,6 +104,37 @@
         "lighting": "good",
         "faceangle": "good"
       }
+    },
+    "captures": {
+      "path": "gallery/mara/captures.mp4"
+    },
+    "frame8:skin": {
+      "raw": {
+        "radiance": 11.28644049167633,
+        "redness": 85.09302520751953,
+        "texture": 34.26735699176788,
+        "oiliness": 68.36419677734375
+      },
+      "ui": {
+        "radiance": 51,
+        "redness": 83,
+        "texture": 61,
+        "oiliness": 76
+      }
+    },
+    "frame44:skin": {
+      "raw": {
+        "redness": 88.62117004394531,
+        "oiliness": 81.13134765625,
+        "radiance": 20.81385850906372,
+        "texture": 53.086841106414795
+      },
+      "ui": {
+        "redness": 84,
+        "oiliness": 81,
+        "radiance": 55,
+        "texture": 69
+      }
     }
   },
   "ledger": [
@@ -136,7 +167,22 @@
       "step": "relit:ratios",
       "units": 10,
       "at": "2026-07-31T01:34:19.680Z"
+    },
+    {
+      "step": "captures",
+      "units": 3,
+      "at": "2026-07-31T01:37:01.568Z"
+    },
+    {
+      "step": "frame8:skin",
+      "units": 9,
+      "at": "2026-07-31T01:37:04.514Z"
+    },
+    {
+      "step": "frame44:skin",
+      "units": 9,
+      "at": "2026-07-31T01:37:09.955Z"
     }
   ],
-  "spent": 41
+  "spent": 62
 }

@@ -22,14 +22,33 @@ export default function Methodology() {
         <li>
           <span className="text-[var(--text)]">Capture frames</span> — one image-to-video call
           returns 81 frames. These are <em>generated</em>, so this axis measures variance across
-          plausible captures of one image, not across genuinely re-shot photographs. We say so
-          here because it is the weaker of the two axes and hiding it would make the whole
-          project dishonest.
+          plausible captures of one image, not across genuinely re-shot photographs. Worse, the
+          generator lets expression drift between frames — a raised brow, a changed mouth — so
+          some of the movement we attribute to capture is really the face doing something
+          different. That makes this axis an <em>upper</em> bound on capture noise, not a clean
+          estimate of it. We say so because it is the weaker of the two axes and hiding it would
+          make the whole project dishonest.
         </li>
         <li>
           <span className="text-[var(--text)]">Identical normalisation</span> — every variant is
           cropped and scaled by the same fixed transform before measurement. Without this, part
           of the reported variance would be our own preprocessing rather than the capture.
+        </li>
+      </ul>
+
+      <h2 className="mt-12 text-xl font-semibold">What we would fix with more budget</h2>
+      <ul className="mt-4 space-y-2 text-[var(--muted)]">
+        <li>
+          Sample frames closer together, or reject frames whose facial landmarks moved, so the
+          capture axis stops absorbing expression drift.
+        </li>
+        <li>
+          Re-shoot genuinely separate photographs of a consenting subject, which is the only way
+          to measure real capture variance rather than a generated proxy for it.
+        </li>
+        <li>
+          More than four variants per subject. With four readings the observed range is a coarse
+          instrument, which is exactly why we report the range instead of a confidence interval.
         </li>
       </ul>
 

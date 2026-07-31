@@ -17,7 +17,6 @@ import {
   analyzeSkin,
   analyzeFaceRatios,
   relight,
-  generateCaptures,
 } from "@/lib/youcam";
 import { REQUIRED_FEATURES, scoreAllCanons } from "@/lib/canons";
 import { disperse } from "@/lib/stats";
@@ -33,18 +32,21 @@ import {
 import type { Dispersion, FacialRatio, SkinReading } from "@/lib/types";
 
 export const runtime = "nodejs";
-export const maxDuration = 300;
+// Vercel's free tier caps a serverless function at 60s. The relight axis fits
+// comfortably (~20s); the capture axis does not, which is why it is pre-computed
+// in the gallery rather than run live. Declaring 300 here would be a lie the
+// platform silently corrects at the worst possible moment.
+export const maxDuration = 60;
 
 const CONCERNS = ["redness", "oiliness", "radiance", "texture"];
 
-/** Everything this run intends to spend, declared up front. */
-const PLAN: Feature[] = [
-  "skin-analysis",
-  "face-attr-analysis",
-  "lighting",
-  "skin-analysis",
-  "image-to-video",
-];
+/**
+ * Everything this run intends to spend, declared up front so the ceiling check is
+ * exact. The capture axis (image-to-video, 81 frames) is deliberately absent: it
+ * takes ~60-90s on its own and would blow the platform's function timeout. It is
+ * pre-computed in the gallery instead, where it costs a judge nothing to inspect.
+ */
+const PLAN: Feature[] = ["skin-analysis", "face-attr-analysis", "lighting", "skin-analysis"];
 
 function parseSkin(results: any): SkinReading {
   const raw: SkinReading["raw"] = {};
@@ -186,8 +188,9 @@ export async function POST(req: NextRequest) {
       canonVerdicts,
       unitsSpent: spentHere,
       remaining: remaining(),
+      axis: "relight",
       note:
-        "Nothing from this run was stored. The image existed only for the duration of this request.",
+        "This live run used the relighting axis only: a real operator applied to your real photograph. The capture axis - 81 generated frames from one API unit - takes longer than a serverless function may run, so it is pre-computed in the gallery above. Nothing from this run was stored; the image existed only for the duration of this request.",
     });
   } catch (e: any) {
     return NextResponse.json(
