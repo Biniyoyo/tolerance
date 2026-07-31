@@ -148,3 +148,22 @@ describe("unit costs (budget discipline)", () => {
     expect(REQUIRED_FEATURES.length).toBeLessThanOrEqual(5); // stays in the 10u tier
   });
 });
+
+describe("saturation (a metric on the rail is not a stable metric)", () => {
+  it("flags a score pinned to the ceiling rather than calling it trustworthy", () => {
+    // Real readings: this subject's redness returned exactly 100.0 on all four
+    // variants. Zero spread, but the estimator has simply run out of range.
+    const d = disperse("redness", [100, 100, 100, 100]);
+    expect(d.spread).toBe(0);
+    expect(d.trust).toBe("saturated");
+    expect(d.trust).not.toBe("trustworthy");
+  });
+
+  it("flags the floor too", () => {
+    expect(disperse("x", [1, 1, 1]).trust).toBe("saturated");
+  });
+
+  it("does not mistake genuinely stable mid-scale readings for saturation", () => {
+    expect(disperse("texture", [98, 98, 97]).trust).toBe("trustworthy");
+  });
+});

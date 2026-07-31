@@ -54,8 +54,26 @@ export function minimumDetectableChange(xs: number[]): number {
   return Math.max(...xs) - Math.min(...xs);
 }
 
-export function classifyTrust(mdc: number): TrustLevel {
+/** Engine scores run 1-100; readings sitting on a rail are not measurements. */
+export const SCALE_MIN = 1;
+export const SCALE_MAX = 100;
+
+/**
+ * A metric pinned to the top (or bottom) of its scale on every variant looks
+ * perfectly stable and is in fact telling you nothing: the estimator has run out
+ * of range. Reporting that as "trustworthy" would be precisely the overclaim this
+ * project exists to expose, so saturation is detected and named.
+ */
+export function isSaturated(values: number[]): boolean {
+  if (values.length === 0) return false;
+  return (
+    values.every((v) => v >= SCALE_MAX - 1e-6) || values.every((v) => v <= SCALE_MIN + 1e-6)
+  );
+}
+
+export function classifyTrust(mdc: number, values: number[] = []): TrustLevel {
   const { referenceEffect, trustworthyFraction, borderlineFraction } = TRUST_THRESHOLDS;
+  if (isSaturated(values)) return "saturated";
   if (!Number.isFinite(mdc)) return "borderline";
   if (mdc < referenceEffect * trustworthyFraction) return "trustworthy";
   if (mdc < referenceEffect * borderlineFraction) return "borderline";
@@ -77,7 +95,7 @@ export function disperse(metric: string, values: number[]): Dispersion {
     spread: Number.isFinite(mdc) ? mdc : 0,
     sd: stdev(finite),
     halfWidth: Number.isFinite(mdc) ? mdc / 2 : 0,
-    trust: classifyTrust(mdc),
+    trust: classifyTrust(mdc, finite),
   };
 }
 
@@ -95,6 +113,8 @@ export function verdictFor(d: Dispersion): string {
       return `Moved ${spread} points with nothing about the skin changing. Treat single readings with caution; only large, repeated shifts mean anything.`;
     case "noise":
       return `Moved ${spread} points across ${d.n} captures taken seconds apart, with nothing about the skin changing. A single reading of this number tells you almost nothing.`;
+    case "saturated":
+      return `Returned the same value at the very top or bottom of the scale on all ${d.n} captures. That is not stability — the score has run out of range here, so it cannot show improvement or decline either way.`;
   }
 }
 

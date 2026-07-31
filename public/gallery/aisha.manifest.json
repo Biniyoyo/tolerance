@@ -1,0 +1,193 @@
+{
+  "subjectId": "aisha",
+  "steps": {
+    "generate": {
+      "path": "gallery/aisha/original.jpg"
+    },
+    "relight": {
+      "path": "gallery/aisha/relit.jpg"
+    },
+    "captures": {
+      "path": "gallery/aisha/captures.mp4"
+    },
+    "original:skin": {
+      "raw": {
+        "oiliness": 40.659976959228516,
+        "texture": 18.449977040290833,
+        "redness": 100,
+        "radiance": 47.70302176475525
+      },
+      "ui": {
+        "oiliness": 63,
+        "texture": 54,
+        "redness": 99,
+        "radiance": 66
+      }
+    },
+    "original:ratios": {
+      "ratios": {
+        "horizontal_third": [
+          32,
+          33,
+          35
+        ],
+        "vertical_fifth": [
+          15,
+          20,
+          31,
+          20,
+          14
+        ],
+        "face_aspect_ratio": [
+          1,
+          1.502
+        ],
+        "left_eye_aspect_ratio": [
+          1,
+          2.976
+        ],
+        "right_eye_aspect_ratio": [
+          1,
+          2.954
+        ]
+      },
+      "quality": {
+        "has_face": true,
+        "area": "good",
+        "frontal": "good",
+        "lighting": "good",
+        "faceangle": "good"
+      }
+    },
+    "relit:skin": {
+      "raw": {
+        "texture": 15.22722840309143,
+        "redness": 100,
+        "radiance": 45.81684470176697,
+        "oiliness": 37.8840217590332
+      },
+      "ui": {
+        "texture": 52,
+        "redness": 99,
+        "radiance": 66,
+        "oiliness": 62
+      }
+    },
+    "relit:ratios": {
+      "ratios": {
+        "horizontal_third": [
+          32,
+          33,
+          35
+        ],
+        "vertical_fifth": [
+          14,
+          20,
+          31,
+          19,
+          16
+        ],
+        "face_aspect_ratio": [
+          1,
+          1.495
+        ],
+        "left_eye_aspect_ratio": [
+          1,
+          3.004
+        ],
+        "right_eye_aspect_ratio": [
+          1,
+          2.879
+        ]
+      },
+      "quality": {
+        "has_face": true,
+        "area": "good",
+        "frontal": "good",
+        "lighting": "good",
+        "faceangle": "good"
+      }
+    },
+    "frame8:skin": {
+      "raw": {
+        "redness": 100,
+        "texture": 17.067697644233704,
+        "radiance": 40.360838174819946,
+        "oiliness": 38.621337890625
+      },
+      "ui": {
+        "redness": 99,
+        "texture": 53,
+        "radiance": 63,
+        "oiliness": 63
+      }
+    },
+    "frame44:skin": {
+      "raw": {
+        "oiliness": 53.99788284301758,
+        "texture": 24.878227710723877,
+        "redness": 100,
+        "radiance": 37.870341539382935
+      },
+      "ui": {
+        "oiliness": 69,
+        "texture": 57,
+        "redness": 99,
+        "radiance": 62
+      }
+    }
+  },
+  "ledger": [
+    {
+      "step": "generate",
+      "units": 1,
+      "at": "2026-07-31T00:50:43.862Z"
+    },
+    {
+      "step": "relight",
+      "units": 2,
+      "at": "2026-07-31T00:51:01.410Z"
+    },
+    {
+      "step": "captures",
+      "units": 1,
+      "at": "2026-07-31T00:51:19.564Z"
+    },
+    {
+      "step": "captures",
+      "units": 3,
+      "at": "2026-07-31T00:55:13.140Z"
+    },
+    {
+      "step": "original:skin",
+      "units": 9,
+      "at": "2026-07-31T00:58:06.304Z"
+    },
+    {
+      "step": "original:ratios",
+      "units": 10,
+      "at": "2026-07-31T00:58:11.668Z"
+    },
+    {
+      "step": "relit:skin",
+      "units": 9,
+      "at": "2026-07-31T00:58:14.569Z"
+    },
+    {
+      "step": "relit:ratios",
+      "units": 10,
+      "at": "2026-07-31T00:58:19.975Z"
+    },
+    {
+      "step": "frame8:skin",
+      "units": 9,
+      "at": "2026-07-31T00:58:22.828Z"
+    },
+    {
+      "step": "frame44:skin",
+      "units": 9,
+      "at": "2026-07-31T00:58:28.381Z"
+    }
+  ],
+  "spent": 62
+}

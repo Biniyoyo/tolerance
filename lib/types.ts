@@ -77,7 +77,7 @@ export interface Dispersion {
   trust: TrustLevel;
 }
 
-export type TrustLevel = "trustworthy" | "borderline" | "noise";
+export type TrustLevel = "trustworthy" | "borderline" | "noise" | "saturated";
 
 /** A scored beauty canon. */
 export interface CanonVerdict {
