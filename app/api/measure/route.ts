@@ -22,6 +22,7 @@ import { REQUIRED_FEATURES, scoreAllCanons } from "@/lib/canons";
 import { disperse } from "@/lib/stats";
 import { skinAnalysisCost, faceAttrCost, type Feature } from "@/lib/costs";
 import {
+  assertAboveFloor,
   assertAffordable,
   consumeKey,
   keyIsSpent,
@@ -93,7 +94,11 @@ export async function POST(req: NextRequest) {
   }
 
   try {
+    // Per-instance budget (resets on cold start) ...
     assertAffordable(PLAN);
+    // ... and the durable floor, checked against the real account balance, which
+    // does not reset on cold start and holds even if a judge key leaks.
+    await assertAboveFloor(PLAN);
   } catch (e: any) {
     return NextResponse.json({ error: e.message, remaining: remaining() }, { status: 503 });
   }
