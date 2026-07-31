@@ -1,0 +1,299 @@
+{
+  "id": "ren",
+  "label": "Subject B",
+  "synthetic": true,
+  "variants": [
+    {
+      "id": "original",
+      "kind": "original",
+      "provenance": "The photograph as generated. No operator applied beyond the identical crop and scale every variant receives.",
+      "imagePath": "gallery/ren/original.norm.jpg",
+      "skin": {
+        "raw": {
+          "texture": 62.733739614486694,
+          "redness": 98.63833618164062,
+          "oiliness": 64.71867370605469,
+          "radiance": 72.84843921661377
+        },
+        "ui": {
+          "texture": 73,
+          "redness": 97,
+          "oiliness": 74,
+          "radiance": 77
+        }
+      },
+      "ratios": {
+        "horizontal_third": [
+          30,
+          35,
+          35
+        ],
+        "vertical_fifth": [
+          19,
+          17,
+          29,
+          17,
+          18
+        ],
+        "face_aspect_ratio": [
+          1,
+          1.401
+        ],
+        "left_eye_aspect_ratio": [
+          1,
+          2.783
+        ],
+        "right_eye_aspect_ratio": [
+          1,
+          2.736
+        ]
+      },
+      "quality": {
+        "has_face": true,
+        "area": "good",
+        "frontal": "good",
+        "lighting": "good",
+        "faceangle": "good"
+      }
+    },
+    {
+      "id": "relit",
+      "kind": "relight",
+      "provenance": "The same file, re-lit by AI Photo Lighting. A real operator applied to the real photograph — the skin did not change.",
+      "imagePath": "gallery/ren/relit.norm.jpg",
+      "skin": {
+        "raw": {
+          "redness": 97.63896179199219,
+          "texture": 59.18461084365845,
+          "radiance": 73.40089082717896,
+          "oiliness": 63.0113525390625
+        },
+        "ui": {
+          "redness": 96,
+          "texture": 72,
+          "radiance": 78,
+          "oiliness": 73
+        }
+      },
+      "ratios": {
+        "horizontal_third": [
+          30,
+          35,
+          35
+        ],
+        "vertical_fifth": [
+          18,
+          17,
+          29,
+          18,
+          18
+        ],
+        "face_aspect_ratio": [
+          1,
+          1.397
+        ],
+        "left_eye_aspect_ratio": [
+          1,
+          2.797
+        ],
+        "right_eye_aspect_ratio": [
+          1,
+          2.795
+        ]
+      },
+      "quality": {
+        "has_face": true,
+        "area": "good",
+        "frontal": "good",
+        "lighting": "good",
+        "faceangle": "good"
+      }
+    },
+    {
+      "id": "frame8",
+      "kind": "frame",
+      "provenance": "Frame 8 of 81 from a generated clip of this photograph. GENERATED, not re-shot: this measures variance across plausible captures of one image, not across genuinely separate photographs.",
+      "imagePath": "gallery/ren/frame8.norm.jpg",
+      "skin": {
+        "raw": {
+          "redness": 94.30121612548828,
+          "texture": 72.94861078262329,
+          "oiliness": 70.97533416748047,
+          "radiance": 68.16722750663757
+        },
+        "ui": {
+          "redness": 91,
+          "texture": 78,
+          "oiliness": 77,
+          "radiance": 75
+        }
+      }
+    },
+    {
+      "id": "frame44",
+      "kind": "frame",
+      "provenance": "Frame 44 of 81 from a generated clip of this photograph. GENERATED, not re-shot: this measures variance across plausible captures of one image, not across genuinely separate photographs.",
+      "imagePath": "gallery/ren/frame44.norm.jpg",
+      "skin": {
+        "raw": {
+          "texture": 78.11992168426514,
+          "radiance": 71.05682492256165,
+          "oiliness": 74.5562973022461,
+          "redness": 95.44145965576172
+        },
+        "ui": {
+          "texture": 80,
+          "radiance": 77,
+          "oiliness": 78,
+          "redness": 93
+        }
+      }
+    }
+  ],
+  "skinDispersion": [
+    {
+      "metric": "redness",
+      "n": 4,
+      "mean": 96.5049934387207,
+      "min": 94.30121612548828,
+      "max": 98.63833618164062,
+      "spread": 4.337120056152344,
+      "sd": 1.9853441379941579,
+      "halfWidth": 2.168560028076172,
+      "trust": "trustworthy"
+    },
+    {
+      "metric": "oiliness",
+      "n": 4,
+      "mean": 68.31541442871094,
+      "min": 63.0113525390625,
+      "max": 74.5562973022461,
+      "spread": 11.544944763183594,
+      "sd": 5.388054949395467,
+      "halfWidth": 5.772472381591797,
+      "trust": "noise"
+    },
+    {
+      "metric": "radiance",
+      "n": 4,
+      "mean": 71.36834561824799,
+      "min": 68.16722750663757,
+      "max": 73.40089082717896,
+      "spread": 5.233663320541382,
+      "sd": 2.356983905658015,
+      "halfWidth": 2.616831660270691,
+      "trust": "borderline"
+    },
+    {
+      "metric": "texture",
+      "n": 4,
+      "mean": 68.24672073125839,
+      "min": 59.18461084365845,
+      "max": 78.11992168426514,
+      "spread": 18.93531084060669,
+      "sd": 8.79588281569651,
+      "halfWidth": 9.467655420303345,
+      "trust": "noise"
+    }
+  ],
+  "canonVerdicts": [
+    {
+      "canonId": "neoclassical-thirds",
+      "canonName": "The Neoclassical Thirds",
+      "conformance": 77.77777777777779,
+      "percentile": 77.77777777777779,
+      "percentileHalfWidth": 0,
+      "contributions": [
+        {
+          "label": "Upper third",
+          "ideal": "33.3%",
+          "measured": "30%",
+          "penalty": 3.3333333333333357
+        },
+        {
+          "label": "Middle third",
+          "ideal": "33.3%",
+          "measured": "35%",
+          "penalty": 1.6666666666666643
+        },
+        {
+          "label": "Lower third",
+          "ideal": "33.3%",
+          "measured": "35%",
+          "penalty": 1.6666666666666643
+        }
+      ]
+    },
+    {
+      "canonId": "rule-of-fifths",
+      "canonName": "The Rule of Fifths",
+      "conformance": 55.00000000000001,
+      "percentile": 55.00000000000001,
+      "percentileHalfWidth": 0,
+      "contributions": [
+        {
+          "label": "Fifth 1",
+          "ideal": "20.0%",
+          "measured": "19%",
+          "penalty": 1
+        },
+        {
+          "label": "Fifth 2",
+          "ideal": "20.0%",
+          "measured": "17%",
+          "penalty": 3
+        },
+        {
+          "label": "Fifth 3",
+          "ideal": "20.0%",
+          "measured": "29%",
+          "penalty": 9
+        },
+        {
+          "label": "Fifth 4",
+          "ideal": "20.0%",
+          "measured": "17%",
+          "penalty": 3
+        },
+        {
+          "label": "Fifth 5",
+          "ideal": "20.0%",
+          "measured": "18%",
+          "penalty": 2
+        }
+      ]
+    },
+    {
+      "canonId": "golden-ratio",
+      "canonName": "The Golden Ratio",
+      "conformance": 63.83333333333332,
+      "percentile": 63.83333333333332,
+      "percentileHalfWidth": 0,
+      "contributions": [
+        {
+          "label": "Height ÷ width",
+          "ideal": "1.618",
+          "measured": "1.401",
+          "penalty": 0.21700000000000008
+        }
+      ]
+    },
+    {
+      "canonId": "symmetry-scorecard",
+      "canonName": "The Symmetry Scorecard",
+      "conformance": 95.30000000000003,
+      "percentile": 95.30000000000003,
+      "percentileHalfWidth": 0,
+      "contributions": [
+        {
+          "label": "Eye aspect ratio, left vs right",
+          "ideal": "identical",
+          "measured": "2.783 vs 2.736",
+          "penalty": 0.04699999999999971
+        }
+      ]
+    }
+  ],
+  "unitsSpent": 62,
+  "builtAt": "2026-07-31T01:35:24.509Z"
+}

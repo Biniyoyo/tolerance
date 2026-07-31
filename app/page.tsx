@@ -1,17 +1,25 @@
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import Instrument from "./components/Instrument";
+import Compare from "./components/Compare";
+import JudgeLane from "./components/JudgeLane";
 import type { Dossier } from "@/lib/types";
 
 export const dynamic = "force-static";
 
-function loadDossier(id: string): Dossier | null {
-  const p = join(process.cwd(), "public", "gallery", `${id}.json`);
-  return existsSync(p) ? (JSON.parse(readFileSync(p, "utf8")) as Dossier) : null;
+function loadDossiers(): Dossier[] {
+  const dir = join(process.cwd(), "public", "gallery");
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => f.endsWith(".json") && !f.endsWith(".manifest.json"))
+    .map((f) => JSON.parse(readFileSync(join(dir, f), "utf8")) as Dossier)
+    .sort((a, b) => a.label.localeCompare(b.label));
 }
 
 export default function Home() {
-  const dossier = loadDossier("aisha");
+  const dossiers = loadDossiers();
+  const featured = dossiers[0];
+  const totalUnits = dossiers.reduce((a, d) => a + d.unitsSpent, 0);
 
   return (
     <main>
@@ -34,8 +42,25 @@ export default function Home() {
         </p>
       </header>
 
-      {dossier ? (
-        <Instrument dossier={dossier} />
+      {featured ? (
+        <>
+          <Instrument dossier={featured} />
+          <div className="mx-auto max-w-5xl px-6 pb-32">
+            <Compare dossiers={dossiers} />
+            <JudgeLane />
+            <footer className="mt-20 border-t rule pt-8 text-sm text-[var(--muted)]">
+              <p>
+                {dossiers.length} pre-computed dossiers, built with{" "}
+                <span className="mono text-[var(--text)]">{totalUnits} YouCam API units</span>.
+                Browsing them costs nothing.
+              </p>
+              <p className="mt-2">
+                Built for the YouCam API Skin AI &amp; Apparel VTO Hackathon · Skin AI track ·{" "}
+                <a className="underline" href="/methodology">methodology and citations</a>
+              </p>
+            </footer>
+          </div>
+        </>
       ) : (
         <div className="mx-auto max-w-5xl px-6 py-20 text-[var(--muted)]">
           No dossier built yet. Run <span className="mono">npm run gallery</span>.
