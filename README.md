@@ -64,6 +64,24 @@ it demands:
 - Raw engine scores are used throughout, not the vendor's deliberately flattered
   "UI score".
 
+## Try it
+
+**Live: https://tolerance-markosbiniam-3793s-projects.vercel.app**
+
+The three dossiers are pre-computed, so exploring the whole instrument costs
+nothing and cannot fail. A judge key unlocks one live run against the real API;
+without one, everything except that lane is still fully explorable.
+
+Reproduce a dossier yourself:
+
+```bash
+cp .env.example .env.local     # add your own YouCam key
+npm install
+npm run gallery -- --dry-run   # prints the plan and its cost, spends nothing
+npm run gallery -- --subject aisha --budget 90
+npm test
+```
+
 ## Status
 
 Built for the YouCam API Skin AI & Apparel VTO Hackathon (Skin AI track).
