@@ -54,10 +54,11 @@ export default function Methodology() {
 
       <h2 className="mt-12 text-xl font-semibold">Trust thresholds</h2>
       <p className="mt-4 text-[var(--muted)]">
-        Cosmetic efficacy is commonly advertised around a{" "}
-        <span className="mono text-[var(--text)]">{TRUST_THRESHOLDS.referenceEffect}%</span>{" "}
-        effect. A metric can only support a claim that size if its own noise is comfortably
-        smaller, so we compare each metric&apos;s observed range to that reference:
+        Cosmetic efficacy is commonly advertised around a 20% improvement. We take{" "}
+        <span className="mono text-[var(--text)]">{TRUST_THRESHOLDS.referenceEffect} points</span>{" "}
+        on the engine&apos;s raw 1&ndash;100 scale as the reference effect of that size. A metric
+        can only support such a claim if its own noise is comfortably smaller, so we compare
+        each metric&apos;s observed range to that reference:
       </p>
       <ul className="mt-4 space-y-2 mono text-sm">
         <li>
@@ -74,6 +75,19 @@ export default function Methodology() {
       <p className="mt-4 text-[var(--muted)]">
         We report the observed range rather than a confidence interval: with a handful of
         captures, a tight interval would be a fiction.
+      </p>
+
+      <h2 className="mt-12 text-xl font-semibold">Raw data</h2>
+      <p className="mt-4 text-[var(--muted)]">
+        The complete dossiers — every variant&apos;s raw scores, provenance labels and unit
+        ledgers — are the exact JSON files the site renders:{" "}
+        <a className="underline" href="/gallery/aisha.json">Subject&nbsp;A</a>,{" "}
+        <a className="underline" href="/gallery/ren.json">Subject&nbsp;B</a>,{" "}
+        <a className="underline" href="/gallery/mara.json">Subject&nbsp;C</a>. The code that
+        produced them is at{" "}
+        <a className="underline" href="https://github.com/Biniyoyo/tolerance">
+          github.com/Biniyoyo/tolerance
+        </a>.
       </p>
 
       <h2 className="mt-12 text-xl font-semibold">The canons</h2>

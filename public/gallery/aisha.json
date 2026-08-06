@@ -59,7 +59,7 @@
     {
       "id": "relit",
       "kind": "relight",
-      "provenance": "The same file, re-lit by AI Photo Lighting. A real operator applied to the real photograph — the skin did not change.",
+      "provenance": "The same file, re-lit by AI Photo Lighting. A real operator applied to the real photograph \u2014 the skin did not change.",
       "imagePath": "gallery/aisha/relit.norm.jpg",
       "skin": {
         "raw": {
@@ -201,8 +201,6 @@
       "canonId": "neoclassical-thirds",
       "canonName": "The Neoclassical Thirds",
       "conformance": 88.88888888888889,
-      "percentile": 88.88888888888889,
-      "percentileHalfWidth": 0,
       "contributions": [
         {
           "label": "Upper third",
@@ -228,8 +226,6 @@
       "canonId": "rule-of-fifths",
       "canonName": "The Rule of Fifths",
       "conformance": 44.99999999999999,
-      "percentile": 44.99999999999999,
-      "percentileHalfWidth": 0,
       "contributions": [
         {
           "label": "Fifth 1",
@@ -267,11 +263,9 @@
       "canonId": "golden-ratio",
       "canonName": "The Golden Ratio",
       "conformance": 80.66666666666664,
-      "percentile": 80.66666666666664,
-      "percentileHalfWidth": 0,
       "contributions": [
         {
-          "label": "Height ÷ width",
+          "label": "Height \u00f7 width",
           "ideal": "1.618",
           "measured": "1.502",
           "penalty": 0.1160000000000001
@@ -282,8 +276,6 @@
       "canonId": "symmetry-scorecard",
       "canonName": "The Symmetry Scorecard",
       "conformance": 97.80000000000003,
-      "percentile": 97.80000000000003,
-      "percentileHalfWidth": 0,
       "contributions": [
         {
           "label": "Eye aspect ratio, left vs right",

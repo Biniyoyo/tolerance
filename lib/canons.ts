@@ -127,7 +127,7 @@ export const CANONS: Canon[] = [
       "Face width divides into five equal vertical parts, each one eye-width across.",
     encoding:
       "vertical_fifth returns the five sections as percentages. The ideal is [20, 20, 20, 20, 20]; we sum absolute deviations and map over a 40-point tolerance.",
-    citations: [FARKAS_1985, JAYARATNE_2012],
+    citations: [FARKAS_1985, FARKAS_2000, JAYARATNE_2012],
     publishedConformity: [
       {
         population: "Southern Chinese adults",

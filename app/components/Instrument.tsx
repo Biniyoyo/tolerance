@@ -106,12 +106,13 @@ export default function Instrument({ dossier }: { dossier: Dossier }) {
       {/* Stage 2 — the noise floor. */}
       {stage >= 2 && (
         <section className="rise border-t rule mt-16 pt-12">
-          <h2 className="text-2xl font-semibold">Now the same face, photographed again.</h2>
+          <h2 className="text-2xl font-semibold">Now the same face, captured 81 more ways &mdash; generated.</h2>
           <p className="mt-2 text-[var(--muted)] max-w-2xl">
-            One API unit of video generation produced 81 frames of this person. We re-lit
-            the original, sampled frames, and ran the <em>identical</em> skin analysis on every
-            variant — each one cropped and scaled the same way, so the only thing varying is
-            the capture.
+            One API unit of video generation produced 81 frames of this person — generated
+            re-captures, not photographs. We re-lit the original (a real operator on the real
+            file), sampled two frames, and ran the <em>identical</em> skin analysis on all four
+            variants — each cropped and scaled the same way, so the only thing varying is the
+            capture.
           </p>
 
           {/* The evidence itself. These are the exact files that were measured. */}

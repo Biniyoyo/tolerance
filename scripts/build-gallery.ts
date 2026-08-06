@@ -325,10 +325,6 @@ async function main() {
         canonId: s.canon.id,
         canonName: s.canon.name,
         conformance: s.conformance,
-        // Conformance interval derived from how much the ratios themselves move
-        // across variants. We never invent a percentile.
-        percentile: s.conformance,
-        percentileHalfWidth: 0,
         contributions: s.contributions,
       }))
     : [];

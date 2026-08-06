@@ -83,12 +83,8 @@ export type TrustLevel = "trustworthy" | "borderline" | "noise" | "saturated";
 export interface CanonVerdict {
   canonId: string;
   canonName: string;
-  /** 0-100 conformance to this canon's ideal. */
+  /** 0-100 conformance to this canon's ideal. We never report a percentile. */
   conformance: number;
-  /** Percentile-style presentation of conformance, always shown with a range. */
-  percentile: number;
-  /** Half-width of the percentile interval, derived from variant dispersion. */
-  percentileHalfWidth: number;
   /** Which measured quantities drove this verdict. */
   contributions: { label: string; ideal: string; measured: string; penalty: number }[];
 }

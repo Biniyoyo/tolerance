@@ -1,6 +1,6 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import Instrument from "./components/Instrument";
+import DossierExplorer from "./components/DossierExplorer";
 import Compare from "./components/Compare";
 import JudgeLane from "./components/JudgeLane";
 import type { Dossier } from "@/lib/types";
@@ -28,6 +28,7 @@ export default function Home() {
           <span className="mono text-sm tracking-[0.3em]">TOLERANCE</span>
           <nav className="mono text-xs text-[var(--muted)] flex gap-6">
             <a className="hover:text-[var(--text)]" href="/methodology">METHODOLOGY</a>
+            <a className="hover:text-[var(--text)]" href="https://github.com/Biniyoyo/tolerance">GITHUB</a>
           </nav>
         </div>
         <h1 className="mt-16 text-4xl sm:text-5xl font-semibold leading-tight max-w-3xl">
@@ -36,23 +37,24 @@ export default function Home() {
           <span className="text-[var(--muted)]">This measures the number.</span>
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-[var(--muted)]">
-          We analysed one face with the same engines licensed by 800+ global beauty brands —
-          then re-photographed it 81 ways for a single API unit and ran the identical analysis
-          again. What survives that is worth trusting. Most of it doesn&apos;t.
+          We analysed synthetic faces with Perfect Corp&apos;s YouCam engines — the same ones
+          licensed by 800+ global beauty brands. Then we generated 81 plausible re-captures of
+          each face for a single API unit, relit the original, and ran the identical analysis
+          on every sampled variant. What survives that is worth trusting. Most of it doesn&apos;t.
         </p>
       </header>
 
       {featured ? (
         <>
-          <Instrument dossier={featured} />
+          <DossierExplorer dossiers={dossiers} />
           <div className="mx-auto max-w-5xl px-6 pb-32">
             <Compare dossiers={dossiers} />
             <JudgeLane />
             <footer className="mt-20 border-t rule pt-8 text-sm text-[var(--muted)]">
               <p>
-                {dossiers.length} pre-computed dossiers, built with{" "}
-                <span className="mono text-[var(--text)]">{totalUnits} YouCam API units</span>.
-                Browsing them costs nothing.
+                {dossiers.length} pre-computed dossiers — every one explorable above — built
+                with <span className="mono text-[var(--text)]">{totalUnits} YouCam API units</span>{" "}
+                ({dossiers.map((d) => d.unitsSpent).join(" + ")}). Browsing them costs nothing.
               </p>
               <p className="mt-2">
                 Built for the YouCam API Skin AI &amp; Apparel VTO Hackathon · Skin AI track ·{" "}

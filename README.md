@@ -15,28 +15,34 @@ numbers were.
 
 ## The finding
 
-Measured on one real face, three frames of a single generated clip — same person,
-same session, same light, seconds apart:
+Measured on one synthetic face (Subject A), across four identically cropped
+variants — the original, a relit copy (a real operator on the real file), and two
+frames sampled from one generated 81-frame clip:
 
-| Skin metric | spread across captures | verdict |
+| Skin metric | spread across variants | verdict |
 |---|---|---|
-| redness | **14.7 raw points** | noise |
-| radiance | **10.5 raw points** | noise |
-| oiliness | 4.1 raw points | borderline |
-| texture | **0.6 raw points** | trustworthy |
+| oiliness | **16.1 raw points** | noise |
+| radiance | 9.8 raw points | borderline |
+| texture | 9.7 raw points | borderline |
+| redness | 0.0 — pinned at exactly 100.0 on all four | **saturated** |
 
-Cosmetic efficacy is commonly advertised in the ~20% range. For redness, the
-measurement's own noise floor is the same order of magnitude as the effect being
-claimed. For texture, it isn't — so a texture trend means something.
+Cosmetic efficacy is commonly advertised in the ~20% range. Oiliness moved 16
+points between captures of the same unchanged skin — the noise floor is the same
+order of magnitude as the effects being claimed. And redness's "perfect
+stability" is an estimator that has run out of range: it cannot show improvement
+or decline either way.
 
-**The honest advice this produces:** follow your texture. Don't buy a serum because
-your redness number moved; that number moves on its own.
+Run three synthetic subjects through the identical pipeline and the deeper
+finding appears: **which metrics you can trust differs face to face.** Oiliness
+is noise on all three; redness runs from saturated (Subject A) to trustworthy
+±2.2 (Subject B). The trustworthiness of a beauty score is a property of the
+photograph, not of the app — which is why every score needs the error bar.
 
 ## The second axis: whose ideal?
 
 The same instrument returns classical facial proportions. Scored against four
-canons, one immutable face produced a **60-point spread** in verdict — 95% by an
-online symmetry scorecard, 35% by the Rule of Fifths.
+canons, one immutable face produced a **53-point spread** in verdict — 98% by an
+online symmetry scorecard, 45% by the Rule of Fifths.
 
 The canons ship with citations, because the literature already settled this:
 Jayaratne et al. (2012) measured Southern Chinese faces against the neoclassical
@@ -56,9 +62,10 @@ it demands:
   different kinds of claim and never look alike in the UI.
 - No percentiles. We have no population distribution, and inventing one would be
   the exact sin this project exists to expose.
-- Capture variants are **generated**, so that axis measures variance across
-  plausible captures of one image, not across genuinely re-shot photographs. The
-  relighting axis uses a real operator on the real file.
+- Capture variants are **generated** (and labelled GENERATED in the UI), so that
+  axis is an upper bound on capture variance — the generator also lets expression
+  drift, and the page shows the frame where it does. The relighting axis uses a
+  real operator on the real file and is the cleaner evidence.
 - No attractiveness verdict is ever emitted. Scores appear only alongside their
   contradiction.
 - Raw engine scores are used throughout, not the vendor's deliberately flattered
@@ -66,7 +73,7 @@ it demands:
 
 ## Try it
 
-**Live: https://tolerance-markosbiniam-3793s-projects.vercel.app**
+**Live: https://tolerance-five.vercel.app**
 
 The three dossiers are pre-computed, so exploring the whole instrument costs
 nothing and cannot fail. A judge key unlocks one live run against the real API;

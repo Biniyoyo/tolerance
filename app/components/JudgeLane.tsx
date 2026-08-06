@@ -96,8 +96,10 @@ export default function JudgeLane() {
       <h2 className="text-2xl font-semibold">Run it on a real photograph</h2>
       <p className="mt-2 text-[var(--muted)] max-w-2xl">
         The gallery above is pre-computed, so browsing it costs nothing. This lane makes
-        live API calls, so it is gated by a key — one full run each. Your image is held in
-        memory for the length of the request and is never stored. The live run uses the
+        live API calls, so it is gated by a key — judge keys ship with the hackathon
+        submission notes, one run each. A durable spend floor, read from the real API
+        balance before any paid call, backstops the budget either way. Your image is held
+        in memory for the length of the request and is never stored. The live run uses the
         relighting axis; the 81-frame capture axis takes longer than a serverless function
         may run, so it is pre-computed above.
       </p>

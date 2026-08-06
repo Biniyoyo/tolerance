@@ -8,10 +8,10 @@ const TRUST_COLOR: Record<string, string> = {
 };
 
 const TRUST_SHORT: Record<string, string> = {
-  trustworthy: "TRUST",
-  borderline: "CAUTION",
+  trustworthy: "TRUSTWORTHY",
+  borderline: "BORDERLINE",
   noise: "NOISE",
-  saturated: "NO INFO",
+  saturated: "SATURATED",
 };
 
 /**
